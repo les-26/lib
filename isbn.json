@@ -1,0 +1,100 @@
+{
+  "notes": "Source title: Immune: A Journey into the Mysterious System That Keeps You Alive",
+  "identifiers": {
+    "wikidata": [
+      "Q108043296"
+    ]
+  },
+  "title": "Immune",
+  "subtitle": "A Journey into the Mysterious System That Keeps You Alive",
+  "authors": [
+    {
+      "key": "/authors/OL9190226A"
+    }
+  ],
+  "publish_date": "Sep 28, 2021",
+  "type": {
+    "key": "/type/edition"
+  },
+  "source_records": [
+    "amazon:0593241312",
+    "bwb:9780593241318",
+    "promise:bwb_daily_pallets_2022-10-06",
+    "marc:marc_columbia/Columbia-extract-20221130-032.mrc:180410606:5402"
+  ],
+  "publishers": [
+    "Random House"
+  ],
+  "physical_format": "Hardcover",
+  "full_title": "Immune A Journey into the Mysterious System That Keeps You Alive",
+  "covers": [10954401],
+  "key": "/books/OL32331876M",
+  "number_of_pages": 368,
+  "works": [
+    {
+      "key": "/works/OL24410778W"
+    }
+  ],
+  "copyright_date": "2021",
+  "languages": [
+    {
+      "key": "/languages/eng"
+    }
+  ],
+  "first_sentence": "IMAGINE WAKING UP TOMORROW, FEELING A BIT UNDER THE WEATHER.",
+  "local_id": [
+    "urn:bwbsku:O8-BUL-578"
+  ],
+  "physical_dimensions": "23.5 x 18.5 x 3.5 centimeters",
+  "weight": "1127 grams",
+  "contributors": [
+    {
+      "role": "Illustrator",
+      "name": "Philip Laibacher"
+    },
+    {
+      "role": "Designer",
+      "name": "Simon M. Sullivan"
+    },
+    {
+      "role": "Photographer",
+      "name": "Marie Jacquemin"
+    }
+  ],
+  "edition_name": "First Edition",
+  "pagination": "xv, 341",
+  "publish_places": [
+    "United States"
+  ],
+  "isbn_10": [
+    "0593241312"
+  ],
+  "isbn_13": [
+    "9780593241318",
+    "9780593241332"
+  ],
+  "lccn": [
+    "2021010071",
+    "2021010072"
+  ],
+  "oclc_numbers": [
+    "1240829274"
+  ],
+  "dewey_decimal_class": [
+    "616.07/9"
+  ],
+  "lc_classifications": [
+    "QR181.D47 2021",
+    "QR181 .D47 2021"
+  ],
+  "latest_revision": 9,
+  "revision": 9,
+  "created": {
+    "type": "/type/datetime",
+    "value": "2021-05-06T18:22:43.825609"
+  },
+  "last_modified": {
+    "type": "/type/datetime",
+    "value": "2026-10-19T11:28:46.880665"
+  }
+}

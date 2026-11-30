@@ -1,0 +1,15 @@
+<p>How often each book was checked out in the last <b>$period</b>, sorted <b>$sort</b>.
+Showing $shown books. Counting started $since, so a book shown as "not yet" simply has not been
+borrowed since then.</p>
+<p class="nav">Period:
+<a href="/demand?days=90&amp;order=$order">3 months</a> |
+<a href="/demand?days=180&amp;order=$order">6 months</a> |
+<a href="/demand?days=365&amp;order=$order">12 months</a> |
+<a href="/demand?days=730&amp;order=$order">2 years</a><br>
+Order:
+<a href="/demand?days=$days&amp;order=low">least borrowed first</a> |
+<a href="/demand?days=$days&amp;order=high">most borrowed first</a></p>
+<table><tr><th>Book</th><th>Checked out</th><th>Renewed</th><th>Holds</th><th>Last checked out</th></tr>$rows</table>
+<!--# row -->
+<tr><td><a href="/book?b=$item_id">$title</a><br><span class="small">$author &middot; no. $item_id</span></td>
+<td>$outs</td><td>$renews</td><td>$holds</td><td>$last</td></tr>

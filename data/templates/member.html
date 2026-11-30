@@ -1,0 +1,25 @@
+$flash
+<div class="who"><b>$who</b></div>
+<p>Phone: $phone</p>
+<h2>Books out ($loan_count)</h2>
+$loans
+<h2>Holds ($hold_count)</h2>
+$holds
+<p><a class="btn" href="/checkout?m=$member_id">Check out a book</a>
+<a class="btn" href="/addmember?m=$member_id">Edit member</a></p>
+<!--# none -->
+<p>None.</p>
+<!--# loans_table -->
+<table><tr><th>Book</th><th>Due</th><th></th></tr>$rows</table>
+<!--# loan_row -->
+<tr><td><a href="/book?b=$item_id">$title</a></td><td>$due$overdue</td><td>
+<form method="post" action="/renew"><input type="hidden" name="loan_id" value="$loan_id">
+<input type="hidden" name="m" value="$member_id"><button class="small">Renew</button></form></td></tr>
+<!--# overdue_flag -->
+ <b>OVERDUE</b>
+<!--# holds_table -->
+<table><tr><th>Book</th><th>Placed</th><th>Status</th><th></th></tr>$rows</table>
+<!--# hold_row -->
+<tr><td><a href="/book?b=$item_id">$title</a></td><td>$placed</td><td>$status</td><td>
+<form method="post" action="/cancelhold"><input type="hidden" name="hold_id" value="$hold_id">
+<input type="hidden" name="m" value="$member_id"><button class="small">Cancel hold</button></form></td></tr>

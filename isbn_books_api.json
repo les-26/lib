@@ -1,0 +1,106 @@
+{
+  "ISBN:9780593241318": {
+    "url": "http://openlibrary.org/books/OL32331876M/Immune",
+    "key": "/books/OL32331876M",
+    "title": "Immune",
+    "subtitle": "A Journey into the Mysterious System That Keeps You Alive",
+    "authors": [
+      {
+        "url": "http://openlibrary.org/authors/OL9190226A/Philipp_Dettmer",
+        "name": "Philipp Dettmer"
+      }
+    ],
+    "number_of_pages": 368,
+    "pagination": "xv, 341",
+    "weight": "1127 grams",
+    "identifiers": {
+      "wikidata": [
+        "Q108043296"
+      ],
+      "isbn_10": [
+        "0593241312"
+      ],
+      "isbn_13": [
+        "9780593241318",
+        "9780593241332"
+      ],
+      "lccn": [
+        "2021010071",
+        "2021010072"
+      ],
+      "oclc": [
+        "1240829274"
+      ],
+      "openlibrary": [
+        "OL32331876M"
+      ]
+    },
+    "classifications": {
+      "lc_classifications": [
+        "QR181.D47 2021",
+        "QR181 .D47 2021"
+      ],
+      "dewey_decimal_class": [
+        "616.07/9"
+      ]
+    },
+    "publishers": [
+      {
+        "name": "Random House"
+      }
+    ],
+    "publish_places": [
+      {
+        "name": "United States"
+      }
+    ],
+    "publish_date": "Sep 28, 2021",
+    "subjects": [
+      {
+        "name": "Microbiology",
+        "url": "https://openlibrary.org/subjects/microbiology"
+      },
+      {
+        "name": "Immunology",
+        "url": "https://openlibrary.org/subjects/immunology"
+      },
+      {
+        "name": "nyt:combined-print-and-e-book-nonfiction=2021-11-21",
+        "url": "https://openlibrary.org/subjects/nyt:combined-print-and-e-book-nonfiction=2021-11-21"
+      },
+      {
+        "name": "New York Times bestseller",
+        "url": "https://openlibrary.org/subjects/new_york_times_bestseller"
+      },
+      {
+        "name": "Immune system",
+        "url": "https://openlibrary.org/subjects/immune_system"
+      },
+      {
+        "name": "SCIENCE / Life Sciences / Human Anatomy & Physiology",
+        "url": "https://openlibrary.org/subjects/science_/_life_sciences_/_human_anatomy_&_physiology"
+      },
+      {
+        "name": "HEALTH & FITNESS / Diseases / Immune & Autoimmune",
+        "url": "https://openlibrary.org/subjects/health_&_fitness_/_diseases_/_immune_&_autoimmune"
+      },
+      {
+        "name": "SCIENCE / Life Sciences / Biology",
+        "url": "https://openlibrary.org/subjects/science_/_life_sciences_/_biology"
+      }
+    ],
+    "excerpts": [
+      {
+        "text": "IMAGINE WAKING UP TOMORROW, FEELING A BIT UNDER THE WEATHER.",
+        "comment": "",
+        "first_sentence": true
+      }
+    ],
+    "notes": "Source title: Immune: A Journey into the Mysterious System That Keeps You Alive",
+    "cover": {
+      "small": "https://covers.openlibrary.org/b/id/10954401-S.jpg",
+      "medium": "https://covers.openlibrary.org/b/id/10954401-M.jpg",
+      "large": "https://covers.openlibrary.org/b/id/10954401-L.jpg"
+    }
+  }
+}

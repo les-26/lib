@@ -1,0 +1,10 @@
+$note
+<form method="post" action="/addmember">
+<label>Member number (leave empty to assign the next one)</label>
+<input name="member_id" value="$member_id" inputmode="numeric" autocomplete="off">
+<label>Name</label><input name="name" value="$name" autocomplete="off"$name_focus>
+<label>Room or address</label><input name="room" value="$room" autocomplete="off">
+<label>Phone</label><input name="phone" value="$phone" autocomplete="off">
+<label><input type="checkbox" name="active" value="1"$checked> Active member</label>
+<button>Save</button>
+</form>

@@ -1,0 +1,15 @@
+<div class="who">Checking out to:<br><b>$who</b></div>
+<p><a href="/checkout">Not this person? Start over</a></p>
+$result
+<form method="post" action="/checkout">
+<input type="hidden" name="member" value="$member_id">
+<label>Book number (from the sticker)</label>
+<input name="item" autofocus inputmode="numeric" autocomplete="off"> <button>Check out</button>
+</form>
+<p class="small">Books $name has out now:</p>
+<ul class="small">$loans</ul>
+<a class="btn" href="/">Done</a>
+<!--# loan_item -->
+<li>$title - due $due</li>
+<!--# no_loans -->
+<li>(none)</li>

@@ -1,0 +1,6 @@
+# nanolib has NO third-party dependencies: it uses only the Python 3 standard library
+# (sqlite3, http.server, urllib, json, csv, argparse). Tested with Python 3.13.
+#
+# Nothing to install. If a package is ever added, install it with the .venv active
+#   (.\.venv\Scripts\Activate.ps1)  and refresh this file with:
+#   python -m pip freeze > requirements.txt

@@ -1,0 +1,9 @@
+<form action="$target" method="get">
+<label>Member number or name</label>
+<input name="m" value="$text" autofocus> <button>Find</button>
+</form>
+<!--# matches -->
+<p>Several matches - choose one:</p>
+<ul>$items</ul>
+<!--# match_item -->
+<li><a href="$target?m=$member_id">$label</a></li>

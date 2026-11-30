@@ -1,0 +1,9 @@
+<form action="/book" method="get">
+<label>Book number, ISBN, title or author</label>
+<input name="b" value="$text" autofocus> <button>Find</button>
+</form>
+<!--# matches -->
+<p>Several matches - choose one:</p>
+<ul>$items</ul>
+<!--# match_item -->
+<li><a href="/book?b=$item_id">$title</a> - $author <span class="small">(no. $item_id)</span></li>

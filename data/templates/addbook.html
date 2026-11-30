@@ -1,0 +1,9 @@
+$note
+<form method="post" action="/addbook">
+$fields
+<button name="action" value="lookup">Look up title from ISBN</button>
+<button name="action" value="save">Save</button>
+</form>
+<p class="small">Saving with an existing book number updates that book.</p>
+<!--# field -->
+<label>$label</label><input name="$name" value="$value" autocomplete="off"$autofocus>

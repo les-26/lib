@@ -1,0 +1,27 @@
+/* nanolib screen styles - served at /style.css */
+body{font-family:Arial,Helvetica,sans-serif;font-size:24px;margin:24px auto;max-width:960px;
+     padding:0 16px;color:#111}
+h1{font-size:36px;margin:.3em 0}
+a{color:#0b3d91}
+.nav a{font-size:22px}
+input,select,button,textarea{font-size:24px;padding:10px 14px;margin:6px 0}
+input[type=text],input:not([type]),textarea{width:100%;box-sizing:border-box}
+input[type=checkbox]{width:28px;height:28px}
+label{display:block;margin-top:14px;font-weight:bold}
+button,a.btn{background:#0b3d91;color:#fff;border:0;border-radius:8px;cursor:pointer;
+     text-decoration:none;display:inline-block;padding:12px 22px;margin:6px 6px 6px 0}
+button.small{font-size:18px;padding:6px 12px;color:#fff}
+button.danger,a.btn.danger{background:#b00020}
+a.btn.danger{font-size:20px;padding:8px 18px;margin-top:18px}
+a.btn.big{display:block;text-align:center;font-size:30px;padding:26px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{padding:14px 18px;border-radius:8px;margin:14px 0;font-weight:bold}
+.ok{background:#d9f2d9;border:2px solid #2e8b2e}
+.warn{background:#fff0c2;border:2px solid #c98a00}
+.bad{background:#fbd5d5;border:2px solid #b00020}
+.who{font-size:34px;background:#eef3fb;border:2px solid #0b3d91;border-radius:8px;padding:14px 18px}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border:1px solid #999;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e6ecf5}
+.small{font-size:18px;color:#444}
+@media print{.nav,button,a.btn,form{display:none}}

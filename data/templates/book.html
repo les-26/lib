@@ -1,0 +1,18 @@
+$flash
+$status
+<table>$details</table>
+<h2>Waiting list</h2>
+<ul>$holds</ul>
+<form method="post" action="/hold"><input type="hidden" name="item" value="$item_id">
+<label>Place a hold for member number</label>
+<input name="member" inputmode="numeric" autocomplete="off"> <button>Place hold</button>
+</form>
+<p>$worldcat<a class="btn" href="/addbook?b=$item_id">Edit book</a></p>
+<!--# detail_row -->
+<tr><th>$label</th><td>$value</td></tr>
+<!--# hold_item -->
+<li>$name (member $member_id) - placed $placed$ready</li>
+<!--# no_holds -->
+<li>(none)</li>
+<!--# worldcat -->
+<a class="btn" href="$url" target="_blank" rel="noopener">Look up on WorldCat</a>
