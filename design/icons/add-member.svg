@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<!-- placeholder icon: person (like account.png) with a green plus -->
+<g stroke="#2f3e55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="102" cy="72" r="34" fill="#ffffff"/>
+<path d="M36 192 C36 150 62 126 102 126 C142 126 168 150 168 192 Z" fill="#f1f4fa"/>
+<circle cx="184" cy="168" r="38" fill="#2e8b2e"/>
+<path d="M184 148 V188 M164 168 H204" fill="none" stroke="#ffffff" stroke-width="10"/>
+</g>
+</svg>

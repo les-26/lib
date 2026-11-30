@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library app - proposed screen design with icons</title>
+<style>
+/* ---------- presentation page (not part of the app) ---------- */
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf3;font-family:Arial,Helvetica,sans-serif;color:#1b2430}
+.page{max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+.page h1{font-size:30px;margin:0 0 6px}
+.page .lead{font-size:17px;color:#445;max-width:880px;line-height:1.5;margin:0 0 28px}
+.page h2{font-size:22px;margin:46px 0 4px}
+.page h2 span{display:inline-block;background:#0b3d91;color:#fff;border-radius:50%;width:30px;height:30px;
+  text-align:center;line-height:30px;font-size:17px;margin-right:8px}
+.shot{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+.notes{flex:1 1 240px;max-width:300px;font-size:15px;line-height:1.5;color:#334;background:#fff;
+  border-left:5px solid #0b3d91;border-radius:6px;padding:12px 16px}
+.notes b{color:#0b3d91}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.notes li{margin:5px 0}
+table.map{border-collapse:collapse;background:#fff;font-size:15px;width:100%;max-width:940px}
+table.map th,table.map td{border:1px solid #cfd6e2;padding:7px 10px;text-align:left;vertical-align:middle}
+table.map th{background:#dfe6f2}
+table.map img{height:46px;width:46px;object-fit:contain;display:block}
+.tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:13px;font-weight:bold}
+.tag.have{background:#d9f2d9;color:#1d5c1d}
+.tag.need{background:#fff0c2;color:#7a5600}
+
+/* ---------- browser frame ---------- */
+.frame{width:860px;max-width:100%;background:#fff;border:1px solid #b9c2d1;border-radius:10px;
+  box-shadow:0 6px 22px rgba(30,50,90,.16);overflow:hidden}
+.bar{background:#dfe4ec;padding:9px 14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#456}
+.bar i{width:11px;height:11px;border-radius:50%;background:#b3bccb;display:inline-block}
+.bar .url{flex:1;background:#fff;border-radius:14px;padding:4px 12px;margin-left:8px}
+
+/* ---------- the proposed app screens (same look as data/style.css, plus icons) ---------- */
+.app{font-family:Arial,Helvetica,sans-serif;font-size:21px;color:#111;padding:0 0 22px}
+.app a{color:#0b3d91}
+.top{display:flex;align-items:center;gap:14px;background:#f3f1ea;border-bottom:3px solid #0b3d91;padding:8px 22px}
+.top img{height:58px;width:58px;object-fit:contain}
+.top .name{font-weight:bold;font-size:24px;color:#0b3d91;flex:1}
+.top .home{display:flex;align-items:center;gap:8px;font-size:19px;text-decoration:none;
+  border:2px solid #0b3d91;border-radius:8px;padding:4px 12px 4px 6px;background:#fff}
+.top .home img{height:34px;width:34px}
+.body{padding:6px 26px 0}
+.app h1{font-size:34px;margin:14px 0 8px;display:flex;align-items:center;gap:14px}
+.app h1 img{height:64px;width:64px;object-fit:contain}
+.app h2{font-size:26px;margin:20px 0 6px}
+.app .small{font-size:17px;color:#444}
+
+/* buttons: blue, icon sits on a white chip so the dark line-art stays readable */
+.btn{display:inline-flex;align-items:center;gap:12px;background:#0b3d91;color:#fff !important;border:0;
+  border-radius:10px;text-decoration:none;font-size:22px;padding:8px 22px 8px 8px;margin:6px 8px 6px 0;font-family:inherit}
+.btn .chip{background:#fff;border-radius:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.btn .chip img{width:44px;height:44px;object-fit:contain}
+.btn.plain{padding:12px 22px}
+.btn.small{font-size:16px;padding:6px 14px;border-radius:7px;margin:0}
+.btn.danger{background:#b00020}
+.btn.green{background:#1d6b1d}
+
+/* home tiles */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 16px}
+.hero .tile{flex-direction:column;text-align:center;padding:16px 10px 18px;gap:6px;font-size:30px}
+.hero .tile img{width:150px;height:150px}
+.hero .tile.out{border-color:#1d6b1d}.hero .tile.out .lbl{color:#1d6b1d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border:3px solid #0b3d91;
+  border-radius:14px;padding:10px 16px;text-decoration:none;color:#0b3d91;font-weight:bold;font-size:24px;
+  box-shadow:0 2px 0 rgba(11,61,145,.25)}
+.tile img{width:84px;height:84px;object-fit:contain;flex:none}
+.badge{position:absolute;top:-10px;right:-8px;background:#b00020;color:#fff;border-radius:20px;min-width:38px;
+  height:38px;line-height:38px;text-align:center;font-size:22px;padding:0 8px;border:3px solid #fff}
+.grp{font-size:15px;color:#667;text-transform:uppercase;letter-spacing:.08em;margin:16px 0 4px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+
+/* messages, forms, tables */
+.msg{padding:12px 16px;border-radius:8px;margin:12px 0;font-weight:bold;display:flex;gap:14px;align-items:center}
+.msg img{width:50px;height:50px;object-fit:contain;flex:none}
+.ok{background:#d9f2d9;border:2px solid #2e8b2e}
+.warn{background:#fff0c2;border:2px solid #c98a00}
+.who{display:flex;align-items:center;gap:16px;background:#eef3fb;border:2px solid #0b3d91;border-radius:10px;padding:10px 18px}
+.who img{width:78px;height:78px;object-fit:contain}
+.who .n{font-size:32px}
+label{display:block;margin-top:14px;font-weight:bold}
+.field{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.field .in{flex:1;min-width:240px;border:2px solid #667;border-radius:8px;padding:12px 14px;font-size:26px;background:#fff;height:62px}
+.field .in.focus{border-color:#0b3d91;box-shadow:0 0 0 3px #bcd0f3}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+table.t th,table.t td{border:1px solid #999;padding:8px 10px;text-align:left;vertical-align:middle}
+table.t th{background:#e6ecf5}
+.late{color:#b00020;font-weight:bold}
+.flag{display:inline-flex;align-items:center;gap:4px;color:#b00020;font-weight:bold}
+.flag img{width:30px;height:30px;object-fit:contain}
+ul.l{margin:6px 0;padding-left:26px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Library app - proposed screen design with icons</h1>
+<p class="lead">A mockup of the existing screens (same blue buttons, big type and layout as <code>data/style.css</code>)
+with your icons attached to the buttons of the functions they stand for. Names, books and dates are made up.
+The icons are the supplied pictures, cropped to the artwork only (their baked-in captions are replaced by real,
+larger text labels, so a label can also carry a number, like "Overdue 3"). Five functions had no icon yet: I drew
+simple placeholders in the same style, shown in the table below, so you can see the whole screen - swap in
+your own pictures later.</p>
+
+<h2>Icon map</h2>
+<table class="map">
+<tr><th></th><th>Button / place</th><th>Icon file</th><th>Status</th></tr>
+<tr><td><img src="icons/check-out.png" alt=""></td><td>Check OUT a book; "Check out" button</td><td>check-out.jpeg</td><td><span class="tag have">supplied</span></td></tr>
+<tr><td><img src="icons/check-in.png" alt=""></td><td>Check IN a book; "Check in" button</td><td>check-in.png</td><td><span class="tag have">supplied</span></td></tr>
+<tr><td><img src="icons/account.png" alt=""></td><td>Find a member; member name box; Edit member</td><td>account.jpg</td><td><span class="tag have">supplied</span></td></tr>
+<tr><td><img src="icons/overdue.png" alt=""></td><td>Overdue books; "OVERDUE" flags</td><td>overdue.jpeg</td><td><span class="tag have">supplied</span></td></tr>
+<tr><td><img src="icons/bookhouse.png" alt=""></td><td>Header logo and "Home" / "Done" buttons</td><td>bookhouse.jpg</td><td><span class="tag have">supplied</span></td></tr>
+<tr><td><img src="icons/find-book.svg" alt=""></td><td>Find a book</td><td>find-book.svg</td><td><span class="tag need">placeholder - icon needed</span></td></tr>
+<tr><td><img src="icons/demand.svg" alt=""></td><td>Demand report</td><td>demand.svg</td><td><span class="tag need">placeholder - icon needed</span></td></tr>
+<tr><td><img src="icons/add-book.svg" alt=""></td><td>Add a book</td><td>add-book.svg</td><td><span class="tag need">placeholder - icon needed</span></td></tr>
+<tr><td><img src="icons/add-member.svg" alt=""></td><td>Add a member</td><td>add-member.svg</td><td><span class="tag need">placeholder - icon needed</span></td></tr>
+<tr><td><img src="icons/quit.svg" alt=""></td><td>Quit</td><td>quit.svg</td><td><span class="tag need">placeholder - icon needed</span></td></tr>
+</table>
+
+<!-- ============ 1 HOME ============ -->
+<h2><span>1</span>Home</h2>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">http://127.0.0.1:8765/</div></div>
+<div class="app">
+  <div class="top"><img src="icons/bookhouse.png" alt=""><div class="name">Bookhouse Library</div></div>
+  <div class="body">
+    <div class="hero">
+      <a class="tile out" href="#"><img src="icons/check-out.png" alt=""><span class="lbl">Check OUT a book</span></a>
+      <a class="tile" href="#"><img src="icons/check-in.png" alt=""><span class="lbl">Check IN a book</span></a>
+    </div>
+    <div class="grid">
+      <a class="tile" href="#"><img src="icons/account.png" alt="">Find a member</a>
+      <a class="tile" href="#"><img src="icons/find-book.svg" alt="">Find a book</a>
+      <a class="tile" href="#"><img src="icons/overdue.png" alt="">Overdue books<span class="badge">3</span></a>
+      <a class="tile" href="#"><img src="icons/demand.svg" alt="">Demand report</a>
+      <a class="tile" href="#"><img src="icons/add-book.svg" alt="">Add a book</a>
+      <a class="tile" href="#"><img src="icons/add-member.svg" alt="">Add a member</a>
+    </div>
+    <div class="foot">
+      <span class="small">3,512 books &middot; 41 members &middot; 17 out now</span>
+      <a class="btn danger small" href="#" style="padding:5px 14px 5px 5px"><span class="chip" style="width:36px;height:36px"><img src="icons/quit.svg" alt="" style="width:30px;height:30px"></span>Quit</a>
+    </div>
+  </div>
+</div>
+</div>
+<div class="notes"><b>What changes</b>
+<ul>
+<li>The two everyday jobs, <b>Check OUT</b> and <b>Check IN</b>, become two big tiles at the top (out in green, in in blue) so they are never missed.</li>
+<li>The other six keep their place in two columns, each with its icon on the left and the same large text.</li>
+<li>"Overdue books" shows the count as a red badge instead of "(3)" in the words.</li>
+<li>Header: the bookhouse picture appears on every page and takes you home.</li>
+<li>Quit stays small and red at the bottom, away from the daily buttons.</li>
+</ul></div>
+</div>
+
+<!-- ============ 2 CHECK OUT ============ -->
+<h2><span>2</span>Check OUT (after choosing the member)</h2>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">http://127.0.0.1:8765/checkout?m=214</div></div>
+<div class="app">
+  <div class="top"><img src="icons/bookhouse.png" alt=""><div class="name">Bookhouse Library</div>
+    <a class="home" href="#"><img src="icons/bookhouse.png" alt="">Home</a></div>
+  <div class="body">
+    <h1><img src="icons/check-out.png" alt="">Check OUT a book</h1>
+    <div class="who"><img src="icons/account.png" alt=""><div>Checking out to:<br><b class="n">Margaret Ellis</b> <span class="small">&nbsp;member 214 &middot; room 12</span></div></div>
+    <p><a href="#">Not this person? Start over</a></p>
+    <div class="msg ok"><img src="icons/check-out.png" alt="">Checked out: &ldquo;The Remains of the Day&rdquo; - due 21 Dec 2026</div>
+    <label>Book number (from the sticker)</label>
+    <div class="field"><div class="in focus">&nbsp;</div>
+      <a class="btn" href="#"><span class="chip"><img src="icons/check-out.png" alt=""></span>Check out</a></div>
+    <p class="small">Books Margaret has out now:</p>
+    <ul class="l"><li>The Remains of the Day - due 21 Dec 2026</li><li>Rebecca - due 14 Dec 2026</li></ul>
+    <a class="btn" href="#"><span class="chip"><img src="icons/bookhouse.png" alt=""></span>Done</a>
+  </div>
+</div>
+</div>
+<div class="notes"><b>What changes</b>
+<ul>
+<li>The page title carries the function's icon, so the screen is recognisable at a glance.</li>
+<li>The member box shows the account icon next to the name - the thing staff must check before handing over the book.</li>
+<li>The green success message repeats the check-out icon.</li>
+<li>The "Check out" button has the icon on a white chip so the line drawing stays readable on blue.</li>
+<li>"Done" returns home and carries the bookhouse icon.</li>
+</ul></div>
+</div>
+
+<!-- ============ 3 CHECK IN ============ -->
+<h2><span>3</span>Check IN</h2>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">http://127.0.0.1:8765/checkin</div></div>
+<div class="app">
+  <div class="top"><img src="icons/bookhouse.png" alt=""><div class="name">Bookhouse Library</div>
+    <a class="home" href="#"><img src="icons/bookhouse.png" alt="">Home</a></div>
+  <div class="body">
+    <h1><img src="icons/check-in.png" alt="">Check IN a book</h1>
+    <div class="msg ok"><img src="icons/check-in.png" alt="">Returned: &ldquo;Rebecca&rdquo; from Margaret Ellis</div>
+    <div class="msg warn"><img src="icons/account.png" alt="">Hold waiting: put this book aside for Tom Baker (member 87)</div>
+    <label>Book number (from the sticker)</label>
+    <div class="field"><div class="in focus">&nbsp;</div>
+      <a class="btn" href="#"><span class="chip"><img src="icons/check-in.png" alt=""></span>Check in</a></div>
+    <a class="btn" href="#" style="margin-top:18px"><span class="chip"><img src="icons/bookhouse.png" alt=""></span>Done</a>
+  </div>
+</div>
+</div>
+<div class="notes"><b>What changes</b>
+<ul>
+<li>Same pattern as Check OUT, in the blue "in" colour, so the two screens are easy to tell apart.</li>
+<li>The yellow "hold waiting" notice uses the account icon because the next step involves a person.</li>
+</ul></div>
+</div>
+
+<!-- ============ 4 MEMBER ============ -->
+<h2><span>4</span>Member page</h2>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">http://127.0.0.1:8765/member?m=214</div></div>
+<div class="app">
+  <div class="top"><img src="icons/bookhouse.png" alt=""><div class="name">Bookhouse Library</div>
+    <a class="home" href="#"><img src="icons/bookhouse.png" alt="">Home</a></div>
+  <div class="body">
+    <div class="who" style="margin-top:16px"><img src="icons/account.png" alt=""><div><b class="n">Margaret Ellis</b><br><span class="small">member 214 &middot; room 12 &middot; Phone: 555-0142</span></div></div>
+    <h2>Books out (3)</h2>
+    <table class="t"><tr><th>Book</th><th>Due</th><th></th></tr>
+      <tr><td>The Remains of the Day</td><td>21 Dec 2026</td><td><a class="btn small" href="#">Renew</a></td></tr>
+      <tr><td>Rebecca</td><td>14 Dec 2026</td><td><a class="btn small" href="#">Renew</a></td></tr>
+      <tr><td>Middlemarch</td><td>2 Nov 2026 <span class="flag"><img src="icons/overdue.png" alt="">OVERDUE</span></td><td><a class="btn small" href="#">Renew</a></td></tr>
+    </table>
+    <h2>Holds (1)</h2>
+    <table class="t"><tr><th>Book</th><th>Placed</th><th>Status</th><th></th></tr>
+      <tr><td>Persuasion</td><td>24 Nov 2026</td><td>waiting - 1 ahead</td><td><a class="btn small danger" href="#">Cancel hold</a></td></tr></table>
+    <p><a class="btn" href="#"><span class="chip"><img src="icons/check-out.png" alt=""></span>Check out a book</a>
+    <a class="btn" href="#"><span class="chip"><img src="icons/account.png" alt=""></span>Edit member</a></p>
+  </div>
+</div>
+</div>
+<div class="notes"><b>What changes</b>
+<ul>
+<li>The account icon heads the page; "Check out a book" and "Edit member" get their icons.</li>
+<li>The word OVERDUE gets the overdue icon beside it, in red, so a late book is spotted without reading.</li>
+<li>Small table buttons (Renew, Cancel hold) stay text-only: they are repeated on every row, and icons there would add clutter.</li>
+</ul></div>
+</div>
+
+<!-- ============ 5 OVERDUE ============ -->
+<h2><span>5</span>Overdue books</h2>
+<div class="shot">
+<div class="frame">
+<div class="bar"><i></i><i></i><i></i><div class="url">http://127.0.0.1:8765/overdue</div></div>
+<div class="app">
+  <div class="top"><img src="icons/bookhouse.png" alt=""><div class="name">Bookhouse Library</div>
+    <a class="home" href="#"><img src="icons/bookhouse.png" alt="">Home</a></div>
+  <div class="body">
+    <h1><img src="icons/overdue.png" alt="">Overdue books <span class="late" style="font-size:26px">3</span></h1>
+    <table class="t"><tr><th>Member</th><th>Book</th><th>Was due</th><th>Days late</th></tr>
+      <tr><td><a href="#">Margaret Ellis</a><br><span class="small">room 12 &middot; 555-0142</span></td><td><a href="#">Middlemarch</a></td><td>2 Nov 2026</td><td class="late">28</td></tr>
+      <tr><td><a href="#">Walter Price</a><br><span class="small">room 4 &middot; 555-0177</span></td><td><a href="#">Dune</a></td><td>16 Nov 2026</td><td class="late">14</td></tr>
+      <tr><td><a href="#">Ida Novak</a><br><span class="small">room 21 &middot; 555-0103</span></td><td><a href="#">Emma</a></td><td>27 Nov 2026</td><td class="late">3</td></tr>
+    </table>
+    <a class="btn" href="#"><span class="chip"><img src="icons/bookhouse.png" alt=""></span>Done</a>
+  </div>
+</div>
+</div>
+<div class="notes"><b>What changes</b>
+<ul>
+<li>The overdue calendar icon heads the page and matches the badge on the home tile and the flag on the member page - the same picture means "late" everywhere.</li>
+<li>Days late shown in bold red.</li>
+</ul></div>
+</div>
+
+<h2>Not mocked up</h2>
+<p class="lead" style="font-size:16px">Find a book, Add a book, Add a member and the Demand report would follow the same pattern: the function's icon beside the page title and on its main button, using the placeholders above until real pictures exist.</p>
+
+</div>
+</body>
+</html>

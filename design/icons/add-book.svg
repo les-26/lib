@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<!-- placeholder icon: book with a green plus -->
+<g stroke="#2f3e55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="44" width="108" height="142" rx="8" fill="#3a5ca8"/>
+<path d="M40 60 H148" fill="none"/>
+<rect x="54" y="76" width="78" height="10" rx="3" fill="#eaf0fb" stroke="none"/>
+<rect x="54" y="96" width="54" height="10" rx="3" fill="#eaf0fb" stroke="none"/>
+<circle cx="176" cy="164" r="38" fill="#2e8b2e"/>
+<path d="M176 144 V184 M156 164 H196" fill="none" stroke="#ffffff" stroke-width="10"/>
+</g>
+</svg>

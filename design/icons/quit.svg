@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<!-- placeholder icon: door with an arrow going out -->
+<g stroke="#2f3e55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 40 H150 V200 H70 Z" fill="#f1f4fa"/>
+<circle cx="132" cy="122" r="7" fill="#2f3e55"/>
+<path d="M120 120 H214 M186 92 L214 120 L186 148" fill="none" stroke="#b00020" stroke-width="11"/>
+</g>
+</svg>

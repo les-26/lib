@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<!-- placeholder icon: book + magnifying glass, drawn in the style of the supplied icons -->
+<g stroke="#2f3e55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<rect x="38" y="46" width="104" height="138" rx="8" fill="#3a5ca8"/>
+<path d="M38 62 H142" fill="none"/>
+<rect x="52" y="76" width="76" height="10" rx="3" fill="#eaf0fb" stroke="none"/>
+<rect x="52" y="96" width="52" height="10" rx="3" fill="#eaf0fb" stroke="none"/>
+<circle cx="150" cy="130" r="38" fill="#ffffff" fill-opacity=".85"/>
+<path d="M178 158 L212 196" fill="none" stroke-width="14"/>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<!-- placeholder icon: bar chart (how often books are borrowed) -->
+<g stroke="#2f3e55" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<rect x="48" y="120" width="34" height="70" rx="4" fill="#c0392b"/>
+<rect x="103" y="70" width="34" height="120" rx="4" fill="#2e8b2e"/>
+<rect x="158" y="96" width="34" height="94" rx="4" fill="#e0a800"/>
+<path d="M30 40 V200 H214" fill="none"/>
+</g>
+</svg>
